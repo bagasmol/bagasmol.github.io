@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Твое Имя — Репутационный маркетинг и нативный пиар</title>
+    <style>
+        :root {
+            --bg-dark: #0f1115;
+            --bg-card: #181b21;
+            --bg-card-hover: #1f232b;
+            --text-main: #f3f4f6;
+            --text-muted: #9ca3af;
+            --accent: #6366f1;
+            --accent-hover: #4f46e5;
+            --accent-glow: rgba(99, 102, 241, 0.25);
+            --border: #2a2f3a;
+            --success: #10b981;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            max-width: 1040px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            padding: 24px 0;
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            background: rgba(15, 17, 21, 0.85);
+            backdrop-filter: blur(10px);
+            z-index: 100;
+        }
+
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.2rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        .btn-small {
+            background: var(--bg-card);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 8px 16px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: 0.2s;
+        }
+
+        .btn-small:hover {
+            border-color: var(--accent);
+            background: var(--bg-card-hover);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 80px 0 60px;
+            text-align: center;
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(99, 102, 241, 0.15);
+            color: #a5b4fc;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            margin-bottom: 24px;
+            border: 1px solid rgba(99, 102, 241, 0.3);
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            line-height: 1.15;
+            font-weight: 800;
+            margin-bottom: 20px;
+            letter-spacing: -1px;
+        }
+
+        .hero p {
+            color: var(--text-muted);
+            font-size: 1.15rem;
+            max-width: 680px;
+            margin: 0 auto 36px;
+        }
+
+        .btn-primary {
+            display: inline-block;
+            background: var(--accent);
+            color: #fff;
+            padding: 16px 32px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.05rem;
+            box-shadow: 0 8px 25px var(--accent-glow);
+            transition: 0.2s;
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-hover);
+            transform: translateY(-2px);
+        }
+
+        .hero-note {
+            margin-top: 14px;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        /* Sections */
+        section {
+            padding: 60px 0;
+        }
+
+        .section-title {
+            font-size: 1.9rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+            letter-spacing: -0.5px;
+        }
+
+        .section-subtitle {
+            color: var(--text-muted);
+            margin-bottom: 40px;
+            max-width: 600px;
+        }
+
+        /* Grid Cards */
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 28px;
+            transition: 0.2s;
+        }
+
+        .card:hover {
+            border-color: #3f4656;
+            background: var(--bg-card-hover);
+        }
+
+        .card-icon {
+            font-size: 1.6rem;
+            margin-bottom: 16px;
+        }
+
+        .card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+
+        .card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* Examples (Portfolio) */
+        .example-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 28px;
+            margin-bottom: 20px;
+        }
+
+        .example-tag {
+            display: inline-block;
+            font-size: 0.8rem;
+            color: var(--success);
+            background: rgba(16, 185, 129, 0.1);
+            padding: 4px 10px;
+            border-radius: 6px;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+
+        .example-text {
+            font-style: italic;
+            color: #d1d5db;
+            background: #12141a;
+            padding: 18px;
+            border-radius: 10px;
+            border-left: 3px solid var(--accent);
+            font-size: 0.95rem;
+        }
+
+        /* Offer Banner */
+        .offer-box {
+            background: linear-gradient(145deg, #181b24, #1e1b4b);
+            border: 1px solid rgba(99, 102, 241, 0.4);
+            border-radius: 18px;
+            padding: 48px 36px;
+            text-align: center;
+        }
+
+        .offer-box h2 {
+            font-size: 2rem;
+            margin-bottom: 16px;
+        }
+
+        .offer-box p {
+            color: #d1d5db;
+            max-width: 620px;
+            margin: 0 auto 28px;
+            font-size: 1.05rem;
+        }
+
+        .perks {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            flex-wrap: wrap;
+            margin-bottom: 32px;
+            font-size: 0.95rem;
+            color: #a5b4fc;
+        }
+
+        /* Steps */
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .step-num {
+            color: var(--accent);
+            font-weight: 800;
+            font-size: 1.4rem;
+            margin-bottom: 8px;
+        }
+
+        /* Footer */
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 40px 0;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.1rem; }
+            .offer-box { padding: 32px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container nav">
+            <div class="logo">Твое Имя<span>.PR</span></div>
+            <a href="https://t.me" target="_blank" class="btn-small">Написать в Telegram</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- Главный экран -->
+        <section class="hero">
+            <div class="container">
+                <div class="badge">Открыт к сотрудничеству и новым проектам</div>
+                <h1>Помогаю компаниям расти через доверие, репутацию и живой пиар</h1>
+                <p>Пишу нативные отзывы, обзоры и продающие тексты без шаблонов и нейросетевой «воды». Погружаюсь в ваш продукт вручную, чтобы клиенты выбирали именно вас.</p>
+                <a href="https://t.me" target="_blank" class="btn-primary">Получить бесплатный разбор</a>
+                <div class="hero-note">Отвечаю в Telegram в течение 15 минут • Оплата после согласования</div>
+            </div>
+        </section>
+
+        <!-- Услуги -->
+        <section id="services">
+            <div class="container">
+                <h2 class="section-title">Чем я могу помочь вашему бизнесу</h2>
+                <p class="section-subtitle">Работаю напрямую без агентских наценок — каждый текст проходит ручную проверку на естественность.</p>
+                
+                <div class="grid-3">
+                    <div class="card">
+                        <div class="card-icon">⭐</div>
+                        <h3>Репутация и отзывы (SERM)</h3>
+                        <p>Написание живых, подробных отзывов для Яндекс Карт, 2ГИС, маркетплейсов и профильных отзовиков с учетом специфики вашей ниши.</p>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon">📢</div>
+                        <h3>Нативный пиар компании</h3>
+                        <p>Подготовка рекомендательных постов, обзоров и пользовательских историй для тематических каналов, форумов и соцсетей.</p>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon">✍️</div>
+                        <h3>Тексты для привлечения клиентов</h3>
+                        <p>Оформление кейсов, описание товаров и услуг так, чтобы снять возражения покупателя еще до обращения к менеджеру.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Примеры слога -->
+        <section id="examples">
+            <div class="container">
+                <h2 class="section-title">Примеры подачи текста</h2>
+                <p class="section-subtitle">Так выглядят материалы, которые вызывают доверие у реальных покупателей, а не выглядят как заказная реклама.</p>
+
+                <div class="example-card">
+                    <div class="example-tag">Пример: Локальный сервис / Автоуслуги</div>
+                    <div class="example-text">
+                        «Заезжал сюда по совету коллеги на диагностику ходовой перед дальней поездкой. Понравилось, что не стали придумывать лишних поломок — мастер прямо на подъемнике показал, что еще походит, а что лучше поменять сразу. Запчасти привезли за пару часов, по цене вышло ровно столько, сколько озвучили до начала работ. Однозначно в закладки».
+                    </div>
+                </div>
+
+                <div class="example-card">
+                    <div class="example-tag">Пример: Нативный обзор товара / Онлайн-магазин</div>
+                    <div class="example-text">
+                        «Долго искал нормальный рюкзак для ноутбука, чтобы и под дождь не страшно было попасть, и спина не уставала. Взял эту модель месяц назад — молнии прорезиненные, 15-дюймовый ноут сидит плотно в отдельном отсеке, плюс куча карманов под зарядки. Из минусов разве что жестковатые лямки в первые пару дней, но быстро разносились».
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Спецпредложение для старта -->
+        <section id="offer">
+            <div class="container">
+                <div class="offer-box">
+                    <h2>Тест-драйв сотрудничества</h2>
+                    <p>Я активно нарабатываю базу постоянных клиентов и кейсы, поэтому предлагаю максимально прозрачные условия для знакомства с моей работой.</p>
+                    <div class="perks">
+                        <span>✓ Бесплатный аудит вашей репутации в сети</span>
+                        <span>✓ Первый тестовый текст — со скидкой 50%</span>
+                        <span>✓ Бесплатные правки до полного согласования</span>
+                    </div>
+                    <a href="https://t.me" target="_blank" class="btn-primary">Обсудить задачу в Telegram</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Как работаем -->
+        <section id="process">
+            <div class="container">
+                <h2 class="section-title">Как строится работа</h2>
+                <div class="steps">
+                    <div class="card">
+                        <div class="step-num">01</div>
+                        <h3>Знакомство и задача</h3>
+                        <p>Вы присылаете ссылку на компанию или продукт и рассказываете, какие акценты важно подсветить.</p>
+                    </div>
+                    <div class="card">
+                        <div class="step-num">02</div>
+                        <h3>Изучение деталей</h3>
+                        <p>Я анализирую ваш продукт и реальные вопросы клиентов, чтобы тексты выглядели максимально правдоподобно.</p>
+                    </div>
+                    <div class="card">
+                        <div class="step-num">03</div>
+                        <h3>Написание и проверка</h3>
+                        <p>Готовлю материалы, отправляю вам на согласование и при необходимости вношу правки.</p>
+                    </div>
+                    <div class="card">
+                        <div class="step-num">04</div>
+                        <h3>Результат и оплата</h3>
+                        <p>После утверждения текстов вы оплачиваете работу удобным способом. Работаем на долгосрок.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>© 2026 Твое Имя — Репутация, отзывы и пиар для бизнеса.</p>
+            <p style="margin-top: 8px;">Связь для сотрудничества: <a href="https://t.me" target="_blank" style="color: var(--accent); text-decoration: none;">@bagasmol</a></p>
+        </div>
+    </footer>
+
+</body>
+</html>
