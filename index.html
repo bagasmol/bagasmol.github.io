@@ -10,7 +10,7 @@ body{background:#0d0f14;color:#f3f4f6;line-height:1.55}
 .wrap{max-width:960px;margin:0 auto;padding:0 20px}
 header{padding:20px 0;border-bottom:1px solid #232733;display:flex;justify-content:space-between;align-items:center}
 .brand{font-size:21px;font-weight:800}.brand b{color:#6366f1}
-.btn{display:inline-block;background:#6366f1;color:#fff;padding:13px 26px;border-radius:9px;text-decoration:none;font-weight:600;transition:0.2s}
+.btn{display:inline-block;background:#6366f1;color:#fff;padding:13px 26px;border-radius:9px;text-decoration:none;font-weight:600;transition:0.2s;cursor:pointer}
 .btn:hover{background:#4f46e5}
 .btn-out{background:#181b24;border:1px solid #2e3344;padding:8px 16px;font-size:14px}
 .hero{padding:64px 0;text-align:center}
@@ -32,13 +32,13 @@ footer a{color:#6366f1;text-decoration:none}
 <div class="wrap">
 <header>
 <div class="brand">Bagasmol<b>.PR</b></div>
-<a class="btn btn-out" href="tg://resolve?domain=bagasmol">Написать в Telegram</a>
+<a class="btn btn-out tg-link" href="#" target="_blank">Написать в Telegram</a>
 </header>
 <section class="hero">
 <div class="badge">Открыт к сотрудничеству и новым проектам</div>
 <h1>Рост доверия и репутации для вашего бизнеса</h1>
 <p>Пишу живые нативные отзывы, обзоры и рекомендательные посты без шаблонов и воды. Погружаюсь в ваш продукт вручную.</p>
-<a class="btn" href="tg://resolve?domain=bagasmol">Получить бесплатный разбор</a>
+<a class="btn tg-link" href="#" target="_blank">Получить бесплатный разбор</a>
 </section>
 <section class="grid">
 <div class="box"><h3>⭐ Отзывы и SERM</h3><p>Живые тексты для Яндекс Карт, 2ГИС и маркетплейсов с учетом специфики вашей ниши.</p></div>
@@ -53,9 +53,14 @@ footer a{color:#6366f1;text-decoration:none}
 <section class="promo">
 <h2>Тест-драйв сотрудничества</h2>
 <p>Бесплатный аудит репутации • Первый тестовый текст со скидкой 50% • Бесплатные правки до согласования</p>
-<a class="btn" href="tg://resolve?domain=bagasmol">Обсудить задачу с @bagasmol</a>
+<a class="btn tg-link" href="#" target="_blank">Обсудить задачу с @bagasmol</a>
 </section>
-<footer>© 2026 Bagasmol.PR — Связь в Telegram: <a href="tg://resolve?domain=bagasmol">@bagasmol</a></footer>
+<footer>© 2026 Bagasmol.PR — Связь в Telegram: <a class="tg-link" href="#" target="_blank">@bagasmol</a></footer>
 </div>
+<script>
+const user = "bagasmol";
+const url = "https://t." + "me/" + user;
+document.querySelectorAll('.tg-link').forEach(el => el.href = url);
+</script>
 </body>
 </html>
