@@ -1,73 +1,108 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ROAST & CRAFT — Спешиалти кофейня | Демо-сайт от Bagasmol.PR</title>
+<title>ROAST & CRAFT — Спешиалти кофейня | Премиум-макет от Bagasmol.PR</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,sans-serif}
-body{background:#120d0a;color:#f5ebe0;line-height:1.5;overflow-x:hidden}
-.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
-header{padding:18px 0;border-bottom:1px solid #2b211a;display:flex;justify-content:space-between;align-items:center}
-.brand{font-size:21px;font-weight:800;letter-spacing:0.5px;color:#fff}.brand span{color:#d4a373}
-.tag-dev{font-size:12px;background:#241b15;border:1px solid #3d2e24;color:#d4a373;padding:5px 12px;border-radius:20px;text-decoration:none}
 
-/* Hero + 3D */
-.hero{display:grid;grid-template-columns:1fr 1.1fr;gap:24px;align-items:center;padding:40px 0 60px;min-height:82vh}
-.hero-text h1{font-size:40px;line-height:1.15;margin-bottom:16px;color:#fff}
-.hero-text h1 span{color:#d4a373}
-.hero-text p{color:#b8a696;font-size:16px;margin-bottom:28px;max-width:460px}
+/* Переливающиеся премиум-обои */
+body{
+  background:linear-gradient(-45deg,#0d0806,#23140d,#1a0f0a,#331c10,#120a07);
+  background-size:400% 400%;
+  animation:auroraBg 14s ease infinite;
+  color:#f7ede2;
+  line-height:1.55;
+  overflow-x:hidden;
+  min-height:100vh;
+}
+@keyframes auroraBg{
+  0%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0% 50%}
+}
 
-.controls{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:24px}
-.btn{background:#d4a373;color:#120d0a;border:none;padding:14px 24px;border-radius:10px;font-weight:700;font-size:15px;cursor:pointer;transition:0.25s;text-decoration:none;display:inline-block}
-.btn:hover{background:#e3b688;transform:translateY(-2px)}
-.btn-sec{background:#1f1712;color:#f5ebe0;border:1px solid #3d2e24}
-.btn-sec:hover{background:#2c211a;border-color:#d4a373}
+/* Мягкие световые пятна на фоне */
+.glow-orb{position:fixed;border-radius:50%;filter:blur(90px);pointer-events:none;z-index:0;opacity:0.45}
+.orb-1{width:420px;height:420px;background:#b45309;top:-100px;left:-80px;animation:floatOrb 10s ease-in-out infinite alternate}
+.orb-2{width:380px;height:380px;background:#78350f;bottom:5%;right:-60px;animation:floatOrb 12s ease-in-out infinite alternate-reverse}
+@keyframes floatOrb{
+  0%{transform:translate(0,0) scale(1)}
+  100%{transform:translate(40px,30px) scale(1.15)}
+}
 
-/* Список слоев (появляется при разборе) */
-.layers-info{background:#19120e;border:1px solid #2f231b;border-radius:14px;padding:18px;transition:0.4s}
-.layers-info h4{font-size:14px;color:#d4a373;margin-bottom:10px;text-transform:uppercase;letter-spacing:0.5px}
-.layer-item{display:flex;align-items:center;gap:10px;font-size:14px;padding:6px 0;border-bottom:1px solid #241b15;color:#e6d7c8}
+.wrap{position:relative;z-index:1;max-width:1120px;margin:0 auto;padding:0 20px}
+
+header{padding:20px 0;border-bottom:1px solid rgba(212,163,115,0.15);display:flex;justify-content:space-between;align-items:center;backdrop-filter:blur(12px)}
+.brand{font-size:22px;font-weight:900;letter-spacing:1px;color:#fff}.brand span{color:#e0a96d}
+.tag-dev{font-size:13px;background:rgba(224,169,109,0.12);border:1px solid rgba(224,169,109,0.35);color:#f3d5b5;padding:7px 16px;border-radius:24px;text-decoration:none;transition:0.25s;backdrop-filter:blur(8px)}
+.tag-dev:hover{background:rgba(224,169,109,0.25);transform:translateY(-1px)}
+
+.hero{display:grid;grid-template-columns:1fr 1.15fr;gap:28px;align-items:center;padding:44px 0 64px}
+.badge{display:inline-block;background:rgba(224,169,109,0.14);border:1px solid rgba(224,169,109,0.3);color:#e0a96d;padding:5px 14px;border-radius:20px;font-size:12px;font-weight:600;margin-bottom:16px;letter-spacing:0.4px}
+.hero-text h1{font-size:42px;line-height:1.12;margin-bottom:16px;color:#fff;font-weight:800}
+.hero-text h1 span{background:linear-gradient(90deg,#f3d5b5,#d4a373,#f59e0b);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero-text p{color:#cbb8a6;font-size:16px;margin-bottom:28px;max-width:470px}
+
+.controls{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:26px}
+.btn{background:linear-gradient(135deg,#e0a96d,#b87d4b);color:#120a07;border:none;padding:15px 26px;border-radius:12px;font-weight:800;font-size:15px;cursor:pointer;transition:0.25s;text-decoration:none;display:inline-block;box-shadow:0 8px 25px rgba(224,169,109,0.28)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(224,169,109,0.42)}
+.btn-sec{background:rgba(30,20,15,0.7);color:#f5ebe0;border:1px solid rgba(224,169,109,0.3);box-shadow:none;backdrop-filter:blur(8px)}
+.btn-sec:hover{background:rgba(48,32,24,0.85);border-color:#e0a96d}
+
+/* Стеклянная карточка состава */
+.layers-info{background:rgba(24,15,11,0.68);border:1px solid rgba(224,169,109,0.2);border-radius:16px;padding:20px;backdrop-filter:blur(14px);box-shadow:0 12px 35px rgba(0,0,0,0.35)}
+.layers-info h4{font-size:13px;color:#e0a96d;margin-bottom:12px;text-transform:uppercase;letter-spacing:0.8px}
+.layer-item{display:flex;align-items:center;gap:12px;font-size:14px;padding:7px 0;border-bottom:1px solid rgba(255,255,255,0.06);color:#ede0d4}
 .layer-item:last-child{border-bottom:none}
-.dot{width:12px;height:12px;border-radius:50%;flex-shrink:0}
+.dot{width:12px;height:12px;border-radius:50%;flex-shrink:0;box-shadow:0 0 8px currentColor}
 
-/* 3D Canvas Container */
-.canvas-box{position:relative;width:100%;height:500px;background:radial-gradient(circle at center,#261b14 0%,#120d0a 72%);border-radius:24px;border:1px solid #291f18;overflow:hidden;cursor:grab}
+/* Окно 3D-стакана с переливом */
+.canvas-box{
+  position:relative;width:100%;height:530px;
+  background:radial-gradient(circle at 50% 45%,rgba(82,48,28,0.55) 0%,rgba(16,10,7,0.85) 75%);
+  border-radius:28px;
+  border:1px solid rgba(224,169,109,0.28);
+  box-shadow:0 24px 60px rgba(0,0,0,0.6),inset 0 0 40px rgba(224,169,109,0.08);
+  overflow:hidden;cursor:grab;touch-action:none;backdrop-filter:blur(12px)
+}
 .canvas-box:active{cursor:grabbing}
 #coffee-canvas{width:100%;height:100%;display:block}
-.hint-3d{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);font-size:12px;color:#9c8978;background:rgba(18,13,10,0.75);padding:5px 14px;border-radius:20px;pointer-events:none;white-space:nowrap}
+.hint-3d{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);font-size:12px;color:#cbb8a6;background:rgba(14,9,6,0.78);border:1px solid rgba(224,169,109,0.2);padding:6px 16px;border-radius:20px;pointer-events:none;white-space:nowrap}
 
-/* Выносные подписи поверх 3D */
-.labels-overlay{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity 0.4s ease}
+.labels-overlay{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity 0.45s ease}
 .labels-overlay.active{opacity:1}
-.pin{position:absolute;right:18px;background:rgba(25,18,14,0.9);border:1px solid #d4a373;color:#fff;padding:5px 12px;border-radius:8px;font-size:12px;font-weight:600;box-shadow:0 4px 15px rgba(0,0,0,0.5)}
-.pin small{display:block;color:#d4a373;font-weight:400;font-size:11px}
+.pin{position:absolute;right:18px;background:rgba(22,14,10,0.9);border:1px solid #e0a96d;color:#fff;padding:6px 14px;border-radius:10px;font-size:12px;font-weight:700;box-shadow:0 6px 20px rgba(0,0,0,0.55);backdrop-filter:blur(6px)}
+.pin small{display:block;color:#e0a96d;font-weight:400;font-size:11px;margin-top:1px}
 
 /* Меню */
-.menu-sec{padding:40px 0 60px}
-.sec-title{font-size:28px;margin-bottom:8px;color:#fff}
-.sec-sub{color:#9c8978;margin-bottom:28px}
-.menu-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
-.menu-card{background:#19120e;border:1px solid #2b211a;padding:22px;border-radius:14px;display:flex;flex-direction:column;justify-content:space-between}
-.menu-top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
+.menu-sec{padding:30px 0 64px}
+.sec-title{font-size:30px;margin-bottom:8px;color:#fff;font-weight:800}
+.sec-sub{color:#b8a696;margin-bottom:28px}
+.menu-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.menu-card{background:rgba(24,15,11,0.65);border:1px solid rgba(224,169,109,0.18);padding:24px;border-radius:16px;backdrop-filter:blur(10px);transition:0.25s}
+.menu-card:hover{border-color:#e0a96d;transform:translateY(-3px)}
+.menu-top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
 .menu-top h3{font-size:18px;color:#fff}
-.price{color:#d4a373;font-weight:800;font-size:17px}
-.menu-card p{font-size:13px;color:#a89686}
+.price{color:#e0a96d;font-weight:800;font-size:18px}
+.menu-card p{font-size:13px;color:#b8a696}
 
-/* Footer */
-footer{border-top:1px solid #2b211a;padding:28px 0;text-align:center;color:#8c7a6b;font-size:13px}
-footer a{color:#d4a373;text-decoration:none}
+footer{border-top:1px solid rgba(224,169,109,0.15);padding:30px 0;text-align:center;color:#9c8978;font-size:13px}
+footer a{color:#e0a96d;text-decoration:none;font-weight:600}
 
 @media(max-width:850px){
   .hero{grid-template-columns:1fr;padding:24px 0}
-  .hero-text h1{font-size:30px}
-  .canvas-box{height:400px}
-  .pin{right:10px;font-size:11px;padding:4px 8px}
+  .hero-text h1{font-size:32px}
+  .canvas-box{height:440px}
+  .pin{right:10px;font-size:11px;padding:5px 9px}
 }
 </style>
 </head>
 <body>
+
+<div class="glow-orb orb-1"></div>
+<div class="glow-orb orb-2"></div>
 
 <div class="wrap">
   <header>
@@ -77,40 +112,41 @@ footer a{color:#d4a373;text-decoration:none}
 
   <section class="hero">
     <div class="hero-text">
+      <div class="badge">Свежая обжарка • Спешиалти 100% Арабика</div>
       <h1>Кофе, который хочется <span>разобрать</span> на детали</h1>
-      <p>Свежая обжарка 100% арабики, натуральная карамель и бархатная молочная пенка. Нажмите кнопку ниже, чтобы посмотреть состав нашего фирменного напитка в 3D.</p>
+      <p>Авторская карамель ручной варки, шелковистая пенка и насыщенный двойной эспрессо. Нажмите кнопку ниже, чтобы увидеть каждый слой напитка в интерактиве.</p>
       
       <div class="controls">
         <button class="btn" id="toggle-explode">✨ Разобрать состав в 3D</button>
-        <a class="btn btn-sec" href="#menu">Смотреть меню</a>
+        <a class="btn btn-sec" href="#menu">Меню кофейни</a>
       </div>
 
       <div class="layers-info">
-        <h4>Что внутри стакана (350 мл):</h4>
-        <div class="layer-item"><span class="dot" style="background:#f5f5f4"></span><b>Крышка:</b> эко-пластик с клапаном для питья</div>
-        <div class="layer-item"><span class="dot" style="background:#fffbeb"></span><b>Молочная микропенка:</b> взбитое молоко 3.2% (65°C)</div>
-        <div class="layer-item"><span class="dot" style="background:#d97706"></span><b>Соленая карамель:</b> авторский сироп ручной варки</div>
-        <div class="layer-item"><span class="dot" style="background:#451a03"></span><b>Двойной эспрессо:</b> 100% арабика Бразилия Серрадо</div>
-        <div class="layer-item"><span class="dot" style="background:#9a6b43"></span><b>Капхолдер:</b> крафтовый держатель, чтобы не обжечь руки</div>
+        <h4>Детализация стакана (350 мл):</h4>
+        <div class="layer-item"><span class="dot" style="background:#f5f5f4;color:#f5f5f4"></span><b>Крышка-непроливайка:</b> рельефный ободок и питейник</div>
+        <div class="layer-item"><span class="dot" style="background:#fffbeb;color:#fffbeb"></span><b>Молочная микропенка:</b> взбитое молоко 3.2% (65°C)</div>
+        <div class="layer-item"><span class="dot" style="background:#f59e0b;color:#f59e0b"></span><b>Соленая карамель:</b> тягучий янтарный сироп</div>
+        <div class="layer-item"><span class="dot" style="background:#5c240c;color:#5c240c"></span><b>Двойной эспрессо:</b> Бразилия Серрадо с плотной крема</div>
+        <div class="layer-item"><span class="dot" style="background:#c48f65;color:#c48f65"></span><b>Термо-капхолдер:</b> гофрированный крафт с тиснением</div>
       </div>
     </div>
 
     <div class="canvas-box" id="canvas-container">
       <canvas id="coffee-canvas"></canvas>
       <div class="labels-overlay" id="labels">
-        <div class="pin" style="top:10%">1. Крышка с клапаном<small>Удерживает тепло 40 мин</small></div>
-        <div class="pin" style="top:28%">2. Молочная пенка<small>Шелковистая текстура</small></div>
-        <div class="pin" style="top:45%">3. Авторская карамель<small>Натуральные сливки и соль</small></div>
-        <div class="pin" style="top:62%">4. Двойной эспрессо<small>Свежая обжарка</small></div>
-        <div class="pin" style="top:79%">5. Крафт-стакан и манжета<small>Двойные стенки</small></div>
+        <div class="pin" style="top:7%">1. Рельефная крышка<small>Питейник и клапан воздуха</small></div>
+        <div class="pin" style="top:25%">2. Молочная микропенка<small>Глянцевая текстура 65°C</small></div>
+        <div class="pin" style="top:43%">3. Янтарная карамель<small>Сливки, тростниковый сахар и соль</small></div>
+        <div class="pin" style="top:61%">4. Двойной эспрессо<small>100% арабика с ореховой крема</small></div>
+        <div class="pin" style="top:79%">5. Стакан + гофро-манжета<small>Двойные стенки и крафт-защита</small></div>
       </div>
-      <div class="hint-3d">Потяни мышкой или пальцем, чтобы покрутить 3D-стакан</div>
+      <div class="hint-3d">Потяни мышкой или пальцем, чтобы покрутить стакан</div>
     </div>
   </section>
 
   <section class="menu-sec" id="menu">
     <h2 class="sec-title">Популярное меню</h2>
-    <p class="sec-sub">Готовим за 3 минуты • Любой напиток можно сделать на растительном молоке</p>
+    <p class="sec-sub">Готовим за 3 минуты • Любой напиток на кокосовом, миндальном или овсяном молоке</p>
     <div class="menu-grid">
       <div class="menu-card">
         <div class="menu-top"><h3>Фирменный Раф</h3><span class="price">260 ₽</span></div>
@@ -122,111 +158,64 @@ footer a{color:#d4a373;text-decoration:none}
       </div>
       <div class="menu-card">
         <div class="menu-top"><h3>Флэт Уайт</h3><span class="price">230 ₽</span></div>
-        <p>Насыщенный кофейный вкус на двойном ристретто с тонким слоем глянцевой пенки.</p>
+        <p>Насыщенный кофейный вкус на двойном ристретто с тонким слоем пенки.</p>
       </div>
       <div class="menu-card">
         <div class="menu-top"><h3>Круассан с миндалем</h3><span class="price">190 ₽</span></div>
-        <p>Хрустящая слоеная выпечка с заварным миндальным кремом и лепестками миндаля.</p>
+        <p>Хрустящая слоеная выпечка с заварным кремом и лепестками миндаля.</p>
       </div>
     </div>
   </section>
 
   <footer>
-    Демонстрационный макет кофейни • Разработка сайтов с 3D и упаковка бизнеса: <a class="tg-link" href="#" target="_blank">@bagasmol</a>
+    Премиум-макет кофейни • Разработка сайтов с 3D-интерактивом и упаковка бизнеса: <a class="tg-link" href="#" target="_blank">@bagasmol</a>
   </footer>
 </div>
 
-<script src="https://cloudflare.com"></script>
 <script>
 const user = "bagasmol";
 document.querySelectorAll('.tg-link').forEach(el => el.href = "https://t." + "me/" + user);
 
-const container = document.getElementById('canvas-container');
+const box = document.getElementById('canvas-container');
 const canvas = document.getElementById('coffee-canvas');
-const scene = new THREE.Scene();
+const ctx = canvas.getContext('2d');
 
-const camera = new THREE.PerspectiveCamera(40, container.clientWidth / container.clientHeight, 0.1, 100);
-camera.position.set(0, 1.2, 6.2);
+let w, h, dpr;
+function resize() {
+  dpr = Math.min(window.devicePixelRatio || 1, 2);
+  w = box.clientWidth;
+  h = box.clientHeight;
+  canvas.width = w * dpr;
+  canvas.height = h * dpr;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+window.addEventListener('resize', resize);
+resize();
 
-const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
-renderer.setSize(container.clientWidth, container.clientHeight);
-renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-
-// Освещение
-const ambientLight = new THREE.AmbientLight(0xffffff, 0.65);
-scene.add(ambientLight);
-
-const dirLight = new THREE.DirectionalLight(0xffe8d6, 1.1);
-dirLight.position.set(4, 7, 5);
-scene.add(dirLight);
-
-const rimLight = new THREE.DirectionalLight(0xd4a373, 0.5);
-rimLight.position.set(-4, 2, -4);
-scene.add(rimLight);
-
-// Группа стакана
-const cupGroup = new THREE.Group();
-scene.add(cupGroup);
-
-// Материалы
-const cupMat = new THREE.MeshStandardMaterial({ color: 0x261d17, roughness: 0.65 });
-const sleeveMat = new THREE.MeshStandardMaterial({ color: 0xb07d56, roughness: 0.85 });
-const lidMat = new THREE.MeshStandardMaterial({ color: 0xf5f5f4, roughness: 0.35 });
-const espressoMat = new THREE.MeshStandardMaterial({ color: 0x3b1706, roughness: 0.25 });
-const caramelMat = new THREE.MeshStandardMaterial({ color: 0xd97706, roughness: 0.2, metalness: 0.1 });
-const foamMat = new THREE.MeshStandardMaterial({ color: 0xfffbeb, roughness: 0.55 });
-
-// 1. Основной стакан (внешний корпус)
-const cupGeo = new THREE.CylinderGeometry(0.95, 0.68, 2.3, 40);
-const cupMesh = new THREE.Mesh(cupGeo, cupMat);
-cupGroup.add(cupMesh);
-
-// 2. Крафтовая манжета (капхолдер)
-const sleeveGeo = new THREE.CylinderGeometry(0.89, 0.78, 0.9, 40, 1, true);
-const sleeveMesh = new THREE.Mesh(sleeveGeo, sleeveMat);
-sleeveMesh.scale.set(1.015, 1, 1.015);
-cupGroup.add(sleeveMesh);
-
-// 3. Слой Эспрессо
-const espGeo = new THREE.CylinderGeometry(0.76, 0.64, 0.75, 36);
-const espMesh = new THREE.Mesh(espGeo, espressoMat);
-cupGroup.add(espMesh);
-
-// 4. Слой Соленой карамели
-const carGeo = new THREE.CylinderGeometry(0.82, 0.77, 0.32, 36);
-const carMesh = new THREE.Mesh(carGeo, caramelMat);
-cupGroup.add(carMesh);
-
-// 5. Слой Молочной пенки
-const foamGeo = new THREE.CylinderGeometry(0.88, 0.83, 0.48, 36);
-const foamMesh = new THREE.Mesh(foamGeo, foamMat);
-cupGroup.add(foamMesh);
-
-// 6. Крышка (ободок + верх)
-const lidGroup = new THREE.Group();
-const lidBase = new THREE.Mesh(new THREE.CylinderGeometry(1.01, 1.01, 0.16, 40), lidMat);
-const lidTop = new THREE.Mesh(new THREE.CylinderGeometry(0.92, 0.98, 0.14, 40), lidMat);
-lidTop.position.y = 0.14;
-lidGroup.add(lidBase, lidTop);
-cupGroup.add(lidGroup);
-
-// Позиции (собранный вид vs разобранный вид)
 let isExploded = false;
+let progress = 0;
+let angle = 0.3;
+let isDragging = false;
+let prevX = 0;
+let time = 0;
 
-const targets = {
-  closed: { cup: 0, sleeve: -0.05, esp: -0.5, car: 0.05, foam: 0.45, lid: 1.22 },
-  exploded: { cup: -1.15, sleeve: -0.95, esp: -0.15, car: 0.55, foam: 1.18, lid: 1.85 }
-};
+// Частицы пара и золотые кофейные зерна вокруг стакана
+const steam = Array.from({length: 14}, (_, i) => ({
+  x: (Math.random() - 0.5) * 60,
+  y: Math.random() * 90,
+  r: 8 + Math.random() * 14,
+  speed: 0.4 + Math.random() * 0.5,
+  phase: i * 0.7
+}));
 
-// Изначально ставим в собранную позицию
-cupMesh.position.y = targets.closed.cup;
-sleeveMesh.position.y = targets.closed.sleeve;
-espMesh.position.y = targets.closed.esp;
-carMesh.position.y = targets.closed.car;
-foamMesh.position.y = targets.closed.foam;
-lidGroup.position.y = targets.closed.lid;
+const beans = Array.from({length: 7}, (_, i) => ({
+  orbit: 115 + (i % 3) * 26,
+  angleOffset: (i * Math.PI * 2) / 7,
+  yOffset: -90 + i * 32,
+  size: 7 + (i % 3) * 2.5,
+  tilt: Math.random() * Math.PI
+}));
 
-// Кнопка разбора
 const btn = document.getElementById('toggle-explode');
 const labels = document.getElementById('labels');
 
@@ -236,48 +225,241 @@ btn.addEventListener('click', () => {
   labels.classList.toggle('active', isExploded);
 });
 
-// Вращение мышкой и пальцем
-let isDragging = false;
-let prevX = 0;
-let rotY = 0.4;
-let rotX = 0.18;
-
-container.addEventListener('pointerdown', e => { isDragging = true; prevX = e.clientX; });
+box.addEventListener('pointerdown', e => { isDragging = true; prevX = e.clientX; });
 window.addEventListener('pointerup', () => isDragging = false);
 window.addEventListener('pointermove', e => {
   if (!isDragging) return;
-  rotY += (e.clientX - prevX) * 0.01;
+  angle += (e.clientX - prevX) * 0.015;
   prevX = e.clientX;
 });
 
-// Анимация
-function animate() {
-  requestAnimationFrame(animate);
-  if (!isDragging) rotY += 0.006;
+// Отрисовка реалистичного 3D-цилиндра с бликами, тенью и текстурой
+function drawDetailedCylinder(cx, yTop, yBot, rTop, rBot, colors, rot, opts = {}) {
+  const tilt = 0.27;
+  const hTop = rTop * tilt;
+  const hBot = rBot * tilt;
 
-  cupGroup.rotation.y += (rotY - cupGroup.rotation.y) * 0.1;
-  cupGroup.rotation.x += (rotX - cupGroup.rotation.x) * 0.1;
+  // Боковой градиент с движущимся бликом при вращении
+  const grad = ctx.createLinearGradient(cx - rTop, 0, cx + rTop, 0);
+  const specPos = Math.max(0.18, Math.min(0.82, 0.38 + Math.sin(rot) * 0.16));
+  grad.addColorStop(0, colors.dark);
+  grad.addColorStop(specPos - 0.12, colors.mid);
+  grad.addColorStop(specPos, colors.light);
+  grad.addColorStop(specPos + 0.15, colors.mid);
+  grad.addColorStop(1, colors.dark);
 
-  const mode = isExploded ? targets.exploded : targets.closed;
-  const speed = 0.09;
+  ctx.save();
+  ctx.beginPath();
+  ctx.ellipse(cx, yBot, rBot, hBot, 0, 0, Math.PI);
+  ctx.lineTo(cx - rTop, yTop);
+  ctx.ellipse(cx, yTop, rTop, hTop, 0, Math.PI, 0, true);
+  ctx.closePath();
+  ctx.fillStyle = grad;
+  ctx.fill();
 
-  cupMesh.position.y += (mode.cup - cupMesh.position.y) * speed;
-  sleeveMesh.position.y += (mode.sleeve - sleeveMesh.position.y) * speed;
-  espMesh.position.y += (mode.esp - espMesh.position.y) * speed;
-  carMesh.position.y += (mode.car - carMesh.position.y) * speed;
-  foamMesh.position.y += (mode.foam - foamMesh.position.y) * speed;
-  lidGroup.position.y += (mode.lid - lidGroup.position.y) * speed;
+  // Обрезка по форме цилиндра для текстур и логотипа
+  ctx.clip();
 
-  renderer.render(scene, camera);
+  // Вертикальное рифление (для крафтового капхолдера)
+  if (opts.ribbed) {
+    ctx.strokeStyle = "rgba(40, 20, 8, 0.22)";
+    ctx.lineWidth = 1.5;
+    const step = 7;
+    const shift = ((rot * 35) % step);
+    for (let x = cx - rTop - step; x <= cx + rTop + step; x += step) {
+      ctx.beginPath();
+      ctx.moveTo(x + shift, yTop);
+      ctx.lineTo(x + shift * (rBot / rTop), yBot + hBot);
+      ctx.stroke();
+    }
+  }
+
+  // Пузырьки для пенки или разводы для карамели/кофе
+  if (opts.bubbles) {
+    ctx.fillStyle = "rgba(255,255,255,0.28)";
+    for (let i = 0; i < 16; i++) {
+      const bx = cx + Math.sin(rot + i * 1.3) * (rTop * 0.78);
+      const by = yTop + 6 + ((i * 7) % Math.max(10, (yBot - yTop - 6)));
+      ctx.beginPath();
+      ctx.arc(bx, by, (i % 3) + 1.2, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+
+  // Логотип ROAST & CRAFT на манжете
+  if (opts.logo) {
+    const offsetX = Math.sin(rot) * (rTop * 0.52);
+    const scaleX = Math.cos(rot);
+    if (scaleX > -0.15) {
+      ctx.save();
+      ctx.translate(cx + offsetX, (yTop + yBot) / 2 + 5);
+      ctx.scale(Math.max(0.12, scaleX), 1);
+      // Темная плашка-эмблема
+      ctx.fillStyle = "rgba(24, 14, 9, 0.78)";
+      ctx.beginPath();
+      ctx.roundRect(-56, -15, 112, 26, 6);
+      ctx.fill();
+      ctx.strokeStyle = "rgba(243, 213, 181, 0.5)";
+      ctx.lineWidth = 1;
+      ctx.stroke();
+      // Текст логотипа
+      ctx.fillStyle = "#f7ede2";
+      ctx.font = "800 12px system-ui, sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("ROAST & CRAFT", 0, 2);
+      ctx.restore();
+    }
+  }
+
+  // Световая окантовка по краю
+  ctx.strokeStyle = "rgba(255, 235, 210, 0.15)";
+  ctx.lineWidth = 1.5;
+  ctx.stroke();
+  ctx.restore();
+
+  // Верхний овал (крышка или срез слоя)
+  const topGrad = ctx.createRadialGradient(cx - rTop * 0.25, yTop - hTop * 0.2, 4, cx, yTop, rTop);
+  topGrad.addColorStop(0, colors.topLight || colors.top);
+  topGrad.addColorStop(1, colors.top);
+
+  ctx.beginPath();
+  ctx.ellipse(cx, yTop, rTop, hTop, 0, 0, Math.PI * 2);
+  ctx.fillStyle = topGrad;
+  ctx.fill();
+  ctx.strokeStyle = "rgba(255,255,255,0.18)";
+  ctx.lineWidth = 1;
+  ctx.stroke();
+
+  // Отверстие-питейник на самой верхней крышке
+  if (opts.sipHole) {
+    const hx = cx + Math.sin(rot) * (rTop * 0.52);
+    const hy = yTop + Math.cos(rot) * (hTop * 0.52);
+    ctx.beginPath();
+    ctx.ellipse(hx, hy, 8, 3.5, 0, 0, Math.PI * 2);
+    ctx.fillStyle = "#1c1410";
+    ctx.fill();
+  }
 }
-animate();
 
-// Адаптив при изменении окна
-window.addEventListener('resize', () => {
-  camera.aspect = container.clientWidth / container.clientHeight;
-  camera.updateProjectionMatrix();
-  renderer.setSize(container.clientWidth, container.clientHeight);
-});
+// Отрисовка парящего кофейного зерна
+function drawBean(x, y, size, rot) {
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.rotate(rot);
+  ctx.beginPath();
+  ctx.ellipse(0, 0, size, size * 0.65, 0, 0, Math.PI * 2);
+  ctx.fillStyle = "#4a2511";
+  ctx.fill();
+  ctx.strokeStyle = "#d4a373";
+  ctx.lineWidth = 1;
+  ctx.stroke();
+  // Центральная прожилка
+  ctx.beginPath();
+  ctx.moveTo(-size * 0.7, 0);
+  ctx.quadraticCurveTo(0, 2.5, size * 0.7, 0);
+  ctx.strokeStyle = "#1c0d06";
+  ctx.lineWidth = 1.3;
+  ctx.stroke();
+  ctx.restore();
+}
+
+function render() {
+  time += 0.025;
+  ctx.clearRect(0, 0, w, h);
+  if (!isDragging) angle += 0.011;
+
+  const target = isExploded ? 1 : 0;
+  progress += (target - progress) * 0.08;
+
+  const cx = isExploded && w > 520 ? w * 0.35 : w * 0.5;
+  const floatY = Math.sin(time * 1.4) * 5; // Легкое парение стакана
+  const baseY = h * 0.55 + floatY;
+
+  // Теплое свечение позади стакана
+  const backGlow = ctx.createRadialGradient(cx, baseY, 10, cx, baseY, 175);
+  backGlow.addColorStop(0, "rgba(224, 169, 109, 0.22)");
+  backGlow.addColorStop(1, "rgba(224, 169, 109, 0)");
+  ctx.fillStyle = backGlow;
+  ctx.fillRect(0, 0, w, h);
+
+  // Мягкая тень на столе внизу
+  ctx.beginPath();
+  ctx.ellipse(cx, h * 0.55 + 142 + progress * 45, 78 - progress * 12, 18, 0, 0, Math.PI * 2);
+  ctx.fillStyle = "rgba(0, 0, 0, 0.55)";
+  ctx.fill();
+
+  // Парящие кофейные зерна вокруг стакана
+  beans.forEach(b => {
+    const a = angle * 0.7 + b.angleOffset;
+    const bx = cx + Math.cos(a) * (b.orbit + progress * 25);
+    const by = baseY + b.yOffset + Math.sin(time + b.angleOffset) * 8;
+    if (Math.sin(a) < 0.2) drawBean(bx, by, b.size, b.tilt + time * 0.5);
+  });
+
+  // 1. Нижний стакан + вальцованное дно + гофрированный капхолдер
+  const cupShift = progress * 58;
+  drawDetailedCylinder(cx, baseY + 112 + cupShift, baseY + 122 + cupShift, 54, 53,
+    { dark: "#17100c", mid: "#2e2018", light: "#4a3528", top: "#241913" }, angle);
+  drawDetailedCylinder(cx, baseY - 96 + cupShift, baseY + 114 + cupShift, 76, 54,
+    { dark: "#1a120e", mid: "#302119", light: "#4f382b", top: "#261a14" }, angle);
+  drawDetailedCylinder(cx, baseY - 44 + cupShift, baseY + 50 + cupShift, 72, 62,
+    { dark: "#7a4e2d", mid: "#b87d4b", light: "#e0a96d", top: "#9e683c" }, angle, { ribbed: true, logo: true });
+
+  // 2. Внутренние ингредиенты (проявляются при разборе)
+  if (progress > 0.02) {
+    ctx.globalAlpha = Math.min(1, progress * 1.7);
+
+    // Слой Двойного Эспрессо с ореховой крема
+    const espShift = progress * -6;
+    drawDetailedCylinder(cx, baseY - 60 + espShift, baseY - 12 + espShift, 63, 56,
+      { dark: "#1f0902", mid: "#471906", light: "#6e290b", top: "#853812", topLight: "#b85d28" }, angle);
+
+    // Слой Янтарной Соленой Карамели
+    const carShift = progress * -66;
+    drawDetailedCylinder(cx, baseY - 80 + carShift, baseY - 50 + carShift, 67, 64,
+      { dark: "#92400e", mid: "#d97706", light: "#fbbf24", top: "#f59e0b", topLight: "#fde68a" }, angle);
+
+    // Слой Молочной микропенки с пузырьками
+    const foamShift = progress * -126;
+    drawDetailedCylinder(cx, baseY - 104 + foamShift, baseY - 70 + foamShift, 71, 68,
+      { dark: "#cfc7ba", mid: "#f5efe6", light: "#ffffff", top: "#fffbeb", topLight: "#ffffff" }, angle, { bubbles: true });
+
+    ctx.globalAlpha = 1;
+  }
+
+  // 3. Детализированная крышка (нижний замок, средний бортик и верхний купол с питейником)
+  const lidShift = progress * -180;
+  drawDetailedCylinder(cx, baseY - 112 + lidShift, baseY - 96 + lidShift, 80, 80,
+    { dark: "#bdb9b1", mid: "#ebe8e1", light: "#ffffff", top: "#e5e2dc" }, angle);
+  drawDetailedCylinder(cx, baseY - 123 + lidShift, baseY - 112 + lidShift, 74, 78,
+    { dark: "#c7c3bb", mid: "#f2efe9", light: "#ffffff", top: "#f5f4f0" }, angle);
+  drawDetailedCylinder(cx, baseY - 130 + lidShift, baseY - 123 + lidShift, 66, 70,
+    { dark: "#d1cdc5", mid: "#f7f5f0", light: "#ffffff", top: "#faf9f6", topLight: "#ffffff" }, angle, { sipHole: true });
+
+  // Передние кофейные зерна
+  beans.forEach(b => {
+    const a = angle * 0.7 + b.angleOffset;
+    const bx = cx + Math.cos(a) * (b.orbit + progress * 25);
+    const by = baseY + b.yOffset + Math.sin(time + b.angleOffset) * 8;
+    if (Math.sin(a) >= 0.2) drawBean(bx, by, b.size, b.tilt + time * 0.5);
+  });
+
+  // Легкий поднимающийся пар над стаканом
+  steam.forEach(s => {
+    s.y += s.speed;
+    if (s.y > 95) s.y = 0;
+    const alpha = Math.sin((s.y / 95) * Math.PI) * 0.14;
+    const sx = cx + s.x + Math.sin(time * 2 + s.phase) * 10;
+    const sy = baseY - 135 + lidShift - s.y;
+    ctx.beginPath();
+    ctx.arc(sx, sy, s.r * (0.6 + s.y / 140), 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(255, 245, 235, ${alpha})`;
+    ctx.fill();
+  });
+
+  requestAnimationFrame(render);
+}
+render();
 </script>
 </body>
 </html>
